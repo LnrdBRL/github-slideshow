@@ -109,6 +109,61 @@ async function wordingSearch(q,limit=25){
   return cand.slice(0,limit).map(d=>({en:EN.all[d],score:score[d],terms:uniq}));
 }
 
+/* ---------- references: "john 10:10", "jn 10 10", "john 1010", "1 cor 13:4-7", "psalm 23", "joão 3:16" ---------- */
+const BOOK_ALIASES={
+ Gen:"gen ge gn genesis",Exod:"ex exo exod exodus exodo",Lev:"lev le lv leviticus levitico",Num:"num nu nm numbers numeros",
+ Deut:"deut dt de deu deuteronomy deuteronomio",Josh:"josh jos joshua josue",Judg:"judg jdg jg judges juizes",Ruth:"ruth rut ru rute",
+ "1Sam":"1sam 1sa 1sm 1samuel","2Sam":"2sam 2sa 2sm 2samuel","1Kgs":"1kgs 1ki 1kin 1kings 1reis","2Kgs":"2kgs 2ki 2kin 2kings 2reis",
+ "1Chr":"1chr 1ch 1chron 1chronicles 1cronicas","2Chr":"2chr 2ch 2chron 2chronicles 2cronicas",Ezra:"ezra ezr esdras",Neh:"neh ne nehemiah neemias",
+ Esth:"esth est es esther ester",Job:"job jb jo",Ps:"ps psa psalm psalms pss sl salmo salmos",Prov:"prov pr prv proverbs proverbios",
+ Eccl:"eccl ecc ec eccles ecclesiastes qoheleth eclesiastes",Song:"song sos songofsongs songofsolomon canticles cant cantares ct",
+ Isa:"isa is isaiah isaias",Jer:"jer je jr jeremiah jeremias",Lam:"lam la lamentations lamentacoes",Ezek:"ezek eze ezk ez ezekiel ezequiel",
+ Dan:"dan da dn daniel",Hos:"hos ho hosea oseias",Joel:"joel jl",Amos:"amos am",Obad:"obad ob obadiah abdias",Jonah:"jonah jon jnh jonas",
+ Mic:"mic mi micah miqueias",Nah:"nah na nahum naum",Hab:"hab habakkuk habacuque",Zeph:"zeph zep zephaniah sofonias",Hag:"hag haggai ageu",
+ Zech:"zech zec zac zechariah zacarias",Mal:"mal ml malachi malaquias",
+ Mt:"mt mat matt matthew mateus",Mk:"mk mr mar mark marcos",Lk:"lk lu luk luke lucas",Jn:"jn jhn joh john joao",Ac:"ac act acts atos",
+ Ro:"ro rm rom romans romanos","1Co":"1co 1cor 1corinthians 1corintios","2Co":"2co 2cor 2corinthians 2corintios",Ga:"ga gal galatians galatas",
+ Eph:"eph ephes ef ephesians efesios",Php:"php phil pp fp philippians filipenses",Col:"col colossians colossenses",
+ "1Th":"1th 1ts 1thess 1thessalonians 1tessalonicenses","2Th":"2th 2ts 2thess 2thessalonians 2tessalonicenses",
+ "1Ti":"1ti 1tm 1tim 1timothy 1timoteo","2Ti":"2ti 2tm 2tim 2timothy 2timoteo",Tit:"tit tt titus tito",Phm:"phm phlm philem philemon filemom",
+ Heb:"heb hb hebrews hebreus",Jas:"jas jm jam james tiago tg","1Pe":"1pe 1pt 1pet 1peter 1pedro","2Pe":"2pe 2pt 2pet 2peter 2pedro",
+ "1Jn":"1jn 1jo 1jhn 1john 1joao","2Jn":"2jn 2jo 2jhn 2john 2joao","3Jn":"3jn 3jo 3jhn 3john 3joao",Jud:"jud jude judas",
+ Re:"re rv rev revelation revelations apocalypse apoc ap apocalipse"};
+let ALIAS=null;
+function aliasMap(N){
+  if(ALIAS)return ALIAS;ALIAS=new Map();
+  for(const [code,list] of Object.entries(BOOK_ALIASES))for(const a of list.split(" "))if(!ALIAS.has(a))ALIAS.set(a,code);
+  for(const code of Object.keys(N))ALIAS.set(N[code].name.toLowerCase().replace(/[^a-z0-9]/g,""),code);
+  return ALIAS;
+}
+const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function findBook(num,word,N){
+  const A=aliasMap(N),key=(num||"")+word;
+  if(A.has(key))return A.get(key);
+  if(word.length>=3)for(const code of Object.keys(N)){const nm=N[code].name.toLowerCase().replace(/[^a-z0-9]/g,"");if(nm.startsWith(key))return code;}
+  return null;
+}
+async function refSearch(q){
+  const m=plain(q).replace(/\./g," ").trim().match(/^(?:(1|2|3|iii|ii|i|1st|2nd|3rd|first|second|third)\s*)?([a-z]+(?:\s+(?:of\s+)?[a-z]+)*?)\s*(\d+)(?:\s*[:,]\s*|\s+)?(\d+)?(?:\s*[-–]\s*(\d+))?\s*$/);
+  if(!m)return null;
+  const num={i:"1",ii:"2",iii:"3","1st":"1","2nd":"2","3rd":"3",first:"1",second:"2",third:"3"}[m[1]]||m[1]||"";
+  const N=await bookNames(),code=findBook(num,m[2].replace(/\s+/g,""),N);if(!code)return null;
+  await enIndex();const has=r=>EN.byRef.has(r);
+  const oneChapter=!has(`${code}.2.1`);
+  let c=+m[3],v=m[4]!=null?+m[4]:null,to=m[5]!=null?+m[5]:null;
+  if(v==null&&oneChapter&&c>1){v=c;c=1;}                    // "jude 3" = Jude 1:3
+  const verses=[];
+  if(v!=null){for(let x=v;x<=(to&&to>=v?Math.min(to,v+175):v);x++)if(has(`${code}.${c}.${x}`))verses.push(`${code}.${c}.${x}`);
+    return verses.length?{kind:"verses",code,verses}:{kind:"none",code};}
+  if(has(`${code}.${c}.1`)){                                  // a whole chapter
+    for(let x=1;has(`${code}.${c}.${x}`);x++)verses.push(`${code}.${c}.${x}`);
+    return {kind:"chapter",code,chapter:c,verses};}
+  // digits run together ("john 1010", "jn 316"): try every chapter/verse split
+  const d=m[3],cands=[];
+  for(let i=1;i<d.length;i++){const cc=+d.slice(0,i),vv=+d.slice(i);if(d[i]!=="0"&&has(`${code}.${cc}.${vv}`))cands.push(`${code}.${cc}.${vv}`);}
+  return cands.length?{kind:"verses",code,verses:cands,guess:true}:{kind:"none",code};
+}
+
 /* ---------- original-word search: every verse containing a Greek or Hebrew word (any form) ---------- */
 const WIDX={};
 async function wordIndex(lang){if(!WIDX[lang])WIDX[lang]=await getJSON(lang==="he"?HE_BOOKS_DIR+"wordidx.json":GR_BOOKS_DIR+"wordidx.json");return WIDX[lang];}
@@ -149,11 +204,11 @@ function resultRow(ref,N,en,terms,extra){
 }
 async function viewSearch(){
   $("#app").innerHTML=`<h2>Search</h2>
-   <form id="sform" class="row" style="gap:8px;flex-wrap:nowrap"><input type="search" id="sq" value="${esc(searchQuery)}" placeholder="Words, a phrase, a topic, or a Greek/Hebrew word" style="flex:1;min-width:0" autocomplete="off"><button class="primary" id="sgo">Search</button></form>
+   <form id="sform" class="row" style="gap:8px;flex-wrap:nowrap"><input type="search" id="sq" value="${esc(searchQuery)}" placeholder="John 3:16, words, a topic, or a Greek/Hebrew word" style="flex:1;min-width:0" autocomplete="off"><button class="primary" id="sgo">Search</button></form>
    <div class="row" style="margin:10px 0"><span class="muted small">Show results in</span><button class="small ${S.english!=="kjv"?"on":""}" id="sBSB">BSB</button><button class="small ${S.english==="kjv"?"on":""}" id="sKJV">KJV</button></div>
    <p class="muted small" id="sready" style="margin:-4px 0 8px"></p>
    <div id="sres"></div>
-   <p class="muted small">Search the whole Bible three ways at once: by <b>wording</b> (Berean Standard Bible and King James, approximate wording and old KJV forms are fine), by <b>meaning</b> (an AI model that runs in your browser), and by <b>Greek or Hebrew word</b> (type ἀγάπη, אהב or a Strong's number like G26 to see every verse with any form of it). Tap a result to open it in the reader.</p>`;
+   <p class="muted small">Type a <b>reference</b> (John 3:16, jn 10 10, Psalm 23, 1 Cor 13:4-7, João 3:16) to go straight to it, or search the whole Bible three ways at once: by <b>wording</b> (Berean Standard Bible and King James, approximate wording and old KJV forms are fine), by <b>meaning</b> (an AI model that runs in your browser), and by <b>Greek or Hebrew word</b> (type ἀγάπη, אהב or a Strong's number like G26 to see every verse with any form of it). Tap a result to open it in the reader.</p>`;
   const go=()=>{searchQuery=$("#sq").value.trim();runSearch();};
   $("#sform").onsubmit=e=>{e.preventDefault();clearTimeout(typeT);go();};
   let typeT=null;$("#sq").oninput=()=>{clearTimeout(typeT);typeT=setTimeout(go,350);};
@@ -171,7 +226,7 @@ function paintReady(err){
   el.textContent=w+m;
 }
 function paintExamples(){
-  const ex=["so loved the world","the Lord is my shepherd","God's faithfulness when I'm afraid","forgiving those who hurt you","ἀγάπη","אהב","H7965"];
+  const ex=["John 10:10","Psalm 23","so loved the world","the Lord is my shepherd","God's faithfulness when I'm afraid","forgiving those who hurt you","ἀγάπη","אהב","H7965"];
   $("#sres").innerHTML=`<p class="muted">Try: ${ex.map(x=>`<a href="#" data-ex="${esc(x)}">${esc(x)}</a>`).join(" · ")}</p>`;
   $("#sres").querySelectorAll("[data-ex]").forEach(a=>a.onclick=e=>{e.preventDefault();$("#sq").value=searchQuery=a.dataset.ex;runSearch();});
 }
@@ -179,12 +234,17 @@ async function runSearch(){
   if(!searchQuery){searchRes=null;paintExamples();return;}
   const q=searchQuery;if(!EN.idx)$("#sres").innerHTML=`<p class="muted">Getting the search ready (only the first time)…</p>`;
   const N=await bookNames();
+  const ref=await refSearch(q);
+  const ambiguous=ref&&ref.guess&&ref.verses.length>1;   // e.g. "john 111" = 1:11 or 11:1: show those and the word results
+  if(ref&&ref.kind!=="none"&&!ambiguous){if(q!==searchQuery)return;searchRes={q,ref};paintResults();return;}
+  let refMiss=null;
+  if(ref&&ref.kind==="none"){let n=0;while(EN.byRef.has(`${ref.code}.${n+1}.1`))n++;refMiss=`There is no ${q.trim()}: ${N[ref.code].name} has ${n} chapter${n===1?"":"s"}. Showing word results instead.`;}
   const orig=await originalSearch(q);
   let wording=[],meaning=null;
   if(!orig){wording=await wordingSearch(q);
     meaning=typeof meaningSearch==="function"?{pending:true}:null;}
   if(q!==searchQuery)return;
-  searchRes={q,orig,wording,meaning};paintResults();
+  searchRes={q,orig,wording,meaning,refMiss,ref:ambiguous?ref:null,also:ambiguous};paintResults();
   if(meaning&&meaning.pending){
     try{const m=await meaningSearch(q,25,msg=>{const el=document.getElementById("meaningBox");if(el&&searchRes&&searchRes.q===q)el.innerHTML=`<p class="muted small">${esc(msg)}</p>`;});
       if(searchRes&&searchRes.q===q){searchRes.meaning={list:m};paintResults();}}
@@ -194,6 +254,19 @@ async function runSearch(){
 async function paintResults(){
   const R=searchRes,box=$("#sres");if(!R||!box)return;const N=await bookNames();
   let html="";
+  if(R.ref){
+    const r=R.ref,lang=N[r.code].lang,ens=await enMany(r.verses,false);
+    const head=r.kind==="chapter"?`${N[r.code].name} ${r.chapter}`:r.guess&&r.verses.length>1?"Did you mean one of these?":"";
+    html=(head?`<div class="row" style="justify-content:space-between;margin:6px 0"><b>${esc(head)}</b>${r.kind==="chapter"?`<button class="small primary" id="openCh">Open in the reader →</button>`:""}</div>`:"")+
+      r.verses.map((x,i)=>resultRow(x,N,ens[i],null)).join("");
+    if(!R.also){
+      box.innerHTML=html;
+      const oc=document.getElementById("openCh");if(oc)oc.onclick=()=>openRef(r.verses[0],lang);
+      box.querySelectorAll(".sres").forEach(el=>el.onclick=()=>openRef(el.dataset.ref,el.dataset.lang));
+      return;
+    }
+    html+=`<div style="height:8px"></div>`;
+  }
   if(R.orig){
     const o=R.orig;
     if(!o.lemmas.length)html=`<p class="muted">No ${o.lang==="he"?"Hebrew":"Greek"} word matches “${esc(R.q)}”. Try the dictionary form (e.g. λόγος, אָהַב), or type it without accents.</p>`;
@@ -206,6 +279,7 @@ async function paintResults(){
     }
   }else{
     const w=R.wording,m=R.meaning;
+    if(R.refMiss)html+=`<p class="small" style="color:var(--warn)">${esc(R.refMiss)}</p>`;
     html+=`<h3>By wording</h3>`+(w.length?w.slice(0,15).map(x=>resultRow(`${x.en[0]}.${x.en[1]}.${x.en[2]}`,N,{bsb:x.en[3],kjv:x.en[4]},x.terms)).join(""):`<p class="muted small">No verse shares enough of these words. The meaning search below may still find it.</p>`);
     html+=`<h3>By meaning</h3><div id="meaningBox">`;
     if(!m)html+=`<p class="muted small">Meaning search isn't available in this version.</p>`;
