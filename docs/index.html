@@ -85,6 +85,45 @@ input[type=number],select,input[type=text]{font:inherit;padding:7px 10px;border-
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--line)}
 .dot.l1{background:var(--bad)}.dot.l2{background:var(--warn)}.dot.l3{background:var(--good)}
 .hide{display:none!important}
+/* side rail */
+body{padding-left:calc(64px + env(safe-area-inset-left,0px))}
+#rail{position:fixed;left:0;top:0;bottom:0;width:calc(64px + env(safe-area-inset-left,0px));padding:calc(env(safe-area-inset-top,0px) + 76px) 0 calc(env(safe-area-inset-bottom,0px) + 12px) env(safe-area-inset-left,0px);
+  background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:6}
+.ritem{display:flex;flex-direction:column;align-items:center;gap:3px;width:54px;padding:9px 0 7px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-size:.68rem;letter-spacing:.02em}
+.ritem svg{width:23px;height:23px}
+.ritem:hover{color:var(--ink);border:0}
+.ritem.on{color:var(--accent);background:var(--accent-soft)}
+#crumb .back{margin:14px 0 -6px;border:0;background:transparent;color:var(--accent);padding:4px 0;font-size:.95rem}
+#crumb:empty{display:none}
+/* reading options panel (slides in from the side) */
+.optbtn{display:inline-flex;align-items:center;gap:6px}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(330px,88vw);background:var(--card);border-left:1px solid var(--accent);z-index:30;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) calc(env(safe-area-inset-right,0px) + 16px) calc(env(safe-area-inset-bottom,0px) + 16px) 16px;
+  overflow-y:auto;transform:translateX(105%);transition:transform .22s ease-out}
+#drawer.open{transform:none}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:29;opacity:0;pointer-events:none;transition:opacity .2s}
+#scrim.open{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#drawer,#scrim{transition:none}}
+.optrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 4px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.optrow span>span{display:block}
+.sw{flex:none;width:40px;height:23px;border-radius:12px;background:var(--line);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:var(--ink);transition:left .15s}
+.sw.on{background:var(--accent)}.sw.on::after{left:20px;background:var(--bg)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:4px 0}
+.seg button{flex:1;border:0;border-radius:0;padding:8px 6px;background:transparent;font-size:.9rem}
+.seg button.on{background:var(--accent);color:var(--bg)}
+/* hubs */
+.hubs{display:grid;gap:10px}
+.hub{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:14px;width:100%}
+.hub span>span{display:block;margin-top:2px}
+.bar2{height:8px;background:var(--line);border-radius:6px;overflow:hidden;display:flex;margin-top:8px}
+.bar2 i{display:block;height:100%;background:var(--good)}.bar2 i.l{background:var(--accent)}
+.drillv{font-size:1.35rem;line-height:1.9}.drillv .target{background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent);border-radius:4px;padding:0 3px}
+.btnlike{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{padding:10px 12px}.stat b{font-size:1.35rem}
+@media (max-width:480px){#brandName{display:none}}
+details.plan summary{cursor:pointer;list-style:none}details.plan summary::-webkit-details-marker{display:none}
 .vblock{margin:0 0 4px}
 p.en{font-family:var(--serif);font-size:1rem;line-height:1.5;color:var(--muted);margin:0 0 12px;direction:ltr;text-align:left}
 .sres{padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:2px}
@@ -128,10 +167,10 @@ sup.vnote{color:var(--accent);cursor:pointer}
       <div class="brand"><span class="logo" aria-hidden="true"><span class="hb">א</span><span class="gk">Ω</span></span><span id="brandName">Koine Trainer</span></div>
       <div class="lang" role="group" aria-label="Language"><button data-lang="gr" class="on">Greek</button><button data-lang="he">Hebrew</button></div>
     </div>
-    <nav id="nav"></nav>
   </div>
 </header>
-<main class="wrap" id="app"></main>
+<nav id="rail" aria-label="Sections"></nav>
+<main class="wrap"><div id="crumb"></div><div id="app"></div></main>
 
 <script>
 /* =========================================================
@@ -364,10 +403,9 @@ async function getJSON(p){const r=await fetch(p);if(!r.ok)throw new Error(p+" "+
 async function loadStrongs(){if(!STRONGS){STRONGS=await getJSON(LG.dir+"strongs.json");}return STRONGS;}
 const TABS=[["today","Today"],["alpha","Alphabet"],["vocab","Vocab"],["forms","Forms"],["read","Read"],["search","Search"],["dict","Dictionary"],["method","Method"]];
 let tab="today";
-function nav(){$("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${l}</button>`).join("");}
-$("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab);});
-function go(t){tab=t;render();window.scrollTo(0,0);}
-function render(){nav();Object.assign({today:viewToday,vocab:viewVocab,forms:viewForms,read:viewRead,search:viewSearch,dict:viewDict,alpha:viewAlpha,method:viewMethod},LG.views)[tab]();}
+function nav(){if(typeof renderRail==="function")renderRail();}
+function go(t){tab=t;if(typeof closeOptions==="function")closeOptions();render();window.scrollTo(0,0);}
+function render(){nav();Object.assign({today:viewToday,learn:viewLearn,vocab:viewVocab,forms:viewForms,drill:viewDrill,read:viewRead,next:viewNext,search:viewSearch,more:viewMore,dict:viewDict,alpha:viewAlpha,method:viewMethod},LG.views)[tab]();}
 
 
 /* Shared word-info card (reader + dictionary). Strong's loads lazily. */
@@ -434,12 +472,13 @@ function viewToday(){
     <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,cov)}%"></i></div>
     <p class="muted small" style="margin:8px 0 0">The share of the ${NT_WORDS.toLocaleString()} words in ${LG.text} that your solid vocabulary accounts for. ${LG.coverNote}</p>
   </div>
-  <div class="card"><b>Today's tasks</b>
+  <div id="nextCard"></div>
+  <details class="card plan" ${Object.values(ch).filter(Boolean).length?"":"open"}><summary><b>Today's plan</b> <span class="muted small">· ${Object.values(ch).filter(Boolean).length}/${MISSION.length} done</span></summary>
     ${MISSION.map(([k,a,b])=>`<label class="check"><input type="checkbox" data-chk="${k}" ${ch[k]?"checked":""}><span><b>${a}</b><br><span class="muted small">${b}</span></span></label>`).join("")}
-  </div>
+  </details>
   <div class="row"><button class="primary" data-go="vocab">Start reviews →</button><span class="muted small">Form drill accuracy so far: ${acc}% (${S.drill.total} answers)</span></div>
-  <div id="syncCard" style="margin-top:14px"></div>`;
-  if(typeof paintSync==="function")paintSync();
+`;
+  if(typeof paintNextCard==="function")paintNextCard();
   $("#app").querySelectorAll("[data-chk]").forEach(c=>c.onchange=()=>{(S.checks[t]=S.checks[t]||{})[c.dataset.chk]=c.checked;touchStreak();save();});
   $("#app").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 }
@@ -592,9 +631,10 @@ const VMARK_NOTE="Textual variant: manuscripts differ at this word or phrase. Th
 let collecting=false,collected=0;
 const colBtn=()=>`<button class="small ${collecting?"on":""}" id="tCol">${collecting?"✓ Collecting words":"Collect words"}</button>`;
 const colBar=()=>collecting?`<div class="colbar" id="colBar">${colBarText()}</div>`:"";
-const colBarText=()=>`<span><b>Tap the words you don't know.</b> Each one goes into your reviews (tap again to undo). ${collected?`<b>${collected}</b> added.`:""}</span>${collected?`<button class="small primary" id="colGo">Review them →</button>`:""}`;
+const colBarText=()=>`<span><b>Tap the words you don't know.</b> Each one goes into your reviews (tap again to undo). ${collected?`<b>${collected}</b> added.`:""}</span><span class="row">${collected?`<button class="small primary" id="colGo">Review them →</button>`:""}<button class="small" id="colDone">Done</button></span>`;
 function paintColBar(){const b=document.getElementById("colBar");if(!b)return;b.innerHTML=colBarText();
-  const g=document.getElementById("colGo");if(g)g.onclick=()=>{collecting=false;queue=[];cur=null;vocabMode="study";go("vocab");};}
+  const g=document.getElementById("colGo");if(g)g.onclick=()=>{collecting=false;queue=[];cur=null;vocabMode="study";go("vocab");};
+  const dn=document.getElementById("colDone");if(dn)dn.onclick=()=>{collecting=false;collected=0;if(typeof optRerender==="function"&&optRerender)optRerender();else render();};}
 function bindCol(rerender){const t=document.getElementById("tCol");if(t)t.onclick=()=>{collecting=!collecting;if(!collecting)collected=0;rerender();};paintColBar();}
 function collectWord(lem,span){
   if(!lem||LEXI[lem]===undefined)return;
@@ -607,24 +647,21 @@ function collectWord(lem,span){
 const gotCls=lem=>collecting&&lem&&S.cards[lem]?"got":"";
 async function getBook(b){if(!BOOKDATA[b])BOOKDATA[b]=await getJSON(`${LG.dir}${b}.json`);return BOOKDATA[b];}
 function viewRead(){
-  const modeBar=`<div class="row" style="margin-bottom:12px"><button class="small ${readMode==="nt"?"on":""}" id="mNT">Whole New Testament</button><button class="small ${readMode==="guided"?"on":""}" id="mG">Guided passages</button></div>`;
+  const modeBar="";
   if(readMode==="guided")return viewGuided(modeBar);
   const {b,c}=S.pos,bk=BOOKS.find(x=>x[0]===b)||BOOKS[3];
   $("#app").innerHTML=`<h2>Read</h2>${modeBar}
    <div class="row" style="margin-bottom:12px">
      <select id="bsel">${BOOKS.map(x=>`<option value="${x[0]}" ${x[0]===bk[0]?"selected":""}>${x[1]}</option>`).join("")}</select>
      <select id="csel">${Array.from({length:bk[2]},(_,i)=>`<option ${i+1===c?"selected":""}>${i+1}</option>`).join("")}</select>
-     <button class="small ${inter?"on":""}" id="tInter">Interlinear</button>
-     <button class="small ${S.hl?"on":""}" id="tHl">Highlight unlearned</button>${colBtn()}<button class="small ${S.english?"on":""}" id="tEn">${enLabel()}</button></div>
+     ${optBtn()}</div>
    ${colBar()}
    <div class="card ${inter?"inter":""}" id="text"><p class="muted">Loading ${bk[1]} ${c}…</p></div>
-   <div class="row" style="justify-content:space-between"><button class="small" id="prev">← Previous</button><button class="small" id="nextc">Next →</button></div>
+   <div class="row" style="justify-content:space-between"><button class="small" id="prev">← Previous</button>${markReadHTML(bk[0],c)}<button class="small" id="nextc">Next →</button></div>
    <p class="muted small">Text: SBL Greek New Testament. Parsing: MorphGNT. Glosses: Dodson lexicon. Tap any word for its parsing and Strong's entry.</p>`;
   $("#bsel").onchange=e=>{S.pos={b:e.target.value,c:1};selW=null;save();viewRead();};
   $("#csel").onchange=e=>{S.pos.c=+e.target.value;selW=null;save();viewRead();};
-  $("#tInter").onclick=()=>{inter=!inter;viewRead();};
-  $("#tHl").onclick=()=>{S.hl=!S.hl;save();viewRead();};bindCol(viewRead);$("#tEn").onclick=()=>{enCycle();viewRead();};
-  $("#mG").onclick=()=>{readMode="guided";selW=null;viewRead();};
+  bindOpt(viewRead);bindMarkRead(bk[0],c,viewRead);
   const step=d=>{let bi=BOOKS.findIndex(x=>x[0]===bk[0]),cc=c+d;if(cc<1){bi--;if(bi<0)return;cc=BOOKS[bi][2];}else if(cc>bk[2]){bi++;if(bi>=BOOKS.length)return;cc=1;}S.pos={b:BOOKS[bi][0],c:cc};selW=null;save();viewRead();window.scrollTo(0,0);};
   $("#prev").onclick=()=>step(-1);$("#nextc").onclick=()=>step(1);
   getBook(bk[0]).then(data=>{
@@ -676,16 +713,13 @@ function viewGuided(modeBar){
   $("#app").innerHTML=`<h2>Read</h2>${modeBar}
   <div class="row" style="margin-bottom:12px">
     <select id="psel">${PASSAGES.map(x=>`<option value="${x.id}" ${x.id===passSel?"selected":""}>${x.title}</option>`).join("")}</select>
-    <button class="small ${inter?"on":""}" id="tInter">Interlinear</button><button class="small ${showTr?"on":""}" id="tTr">Translation</button>${colBtn()}</div>
+    ${optBtn()}</div>
   ${colBar()}
   <div class="card ${inter?"inter":""}">${verses}</div>
   ${P.note?`<p class="muted small">📜 ${esc(P.note)}</p>`:""}
   ${panel?"":`<p class="muted small">These passages have hand-written grammar notes. Tap a word to see them.</p>`}`;
-  $("#mNT").onclick=()=>{readMode="nt";selW=null;viewRead();};
   $("#psel").onchange=e=>{passSel=e.target.value;selW=null;viewRead();};
-  $("#tInter").onclick=()=>{inter=!inter;viewRead();};
-  $("#tTr").onclick=()=>{showTr=!showTr;viewRead();};
-  bindCol(viewRead);
+  bindOpt(viewRead);
   $("#app").querySelectorAll("[data-w]").forEach(s=>s.onclick=()=>{if(collecting){collectWord(s.dataset.l,s);return;}selW=selW===s.dataset.w?null:s.dataset.w;viewRead();});
   const pn=$("#app").querySelector(".panel");if(pn){hydrate(pn);$("#closeG").onclick=()=>{selW=null;viewRead();};}
 }
@@ -821,6 +855,7 @@ async function boot(){
 <script src="sync.js"></script>
 <script src="search.js"></script>
 <script src="meaning.js"></script>
+<script src="ui.js"></script>
 <script src="he-app.js"></script>
 </body>
 </html>

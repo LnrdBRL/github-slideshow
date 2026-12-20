@@ -302,7 +302,7 @@ async function openRef(ref,lang){
   if(LANG!==lang)await setLang(lang);
   S.pos={b,c:+c};save();flashVerse=+v;
   if(lang==="he")heMode="nt";else readMode="nt";
-  inter=false;go("read");
+  inter=true;go("read");     // from search: open the chapter in interlinear, at the verse
 }
 /* after the reader paints a chapter: scroll to and flash the verse we came for */
 function flashAfterRender(){
