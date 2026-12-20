@@ -85,6 +85,13 @@ input[type=number],select,input[type=text]{font:inherit;padding:7px 10px;border-
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--line)}
 .dot.l1{background:var(--bad)}.dot.l2{background:var(--warn)}.dot.l3{background:var(--good)}
 .hide{display:none!important}
+.vblock{margin:0 0 4px}
+p.en{font-family:var(--serif);font-size:1rem;line-height:1.5;color:var(--muted);margin:0 0 12px;direction:ltr;text-align:left}
+.sres{padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.sres:hover b,.sres:focus b{color:var(--accent)}
+mark{background:var(--accent-soft);color:var(--ink);padding:0 2px;border-radius:3px}
+.flash-v{animation:flv 2.5s ease-out}@keyframes flv{0%{background:var(--accent-soft)}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){.flash-v{animation:none;background:var(--accent-soft)}}
 .w.got{background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
 .colbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid var(--accent);border-radius:10px;font-size:.92rem;background:var(--accent-soft)}
 /* Hebrew side: tekhelet blue accent */
@@ -355,12 +362,12 @@ function sayRow(form,size,morph){return `<div class="row" style="align-items:cen
   <div class="pron"><b>${esc(pron(form,morph))}</b></div>`;}
 async function getJSON(p){const r=await fetch(p);if(!r.ok)throw new Error(p+" "+r.status);return r.json();}
 async function loadStrongs(){if(!STRONGS){STRONGS=await getJSON(LG.dir+"strongs.json");}return STRONGS;}
-const TABS=[["today","Today"],["alpha","Alphabet"],["vocab","Vocab"],["forms","Forms"],["read","Read"],["dict","Dictionary"],["method","Method"]];
+const TABS=[["today","Today"],["alpha","Alphabet"],["vocab","Vocab"],["forms","Forms"],["read","Read"],["search","Search"],["dict","Dictionary"],["method","Method"]];
 let tab="today";
 function nav(){$("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${k===tab?"on":""}" data-tab="${k}">${l}</button>`).join("");}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab);});
 function go(t){tab=t;render();window.scrollTo(0,0);}
-function render(){nav();Object.assign({today:viewToday,vocab:viewVocab,forms:viewForms,read:viewRead,dict:viewDict,alpha:viewAlpha,method:viewMethod},LG.views)[tab]();}
+function render(){nav();Object.assign({today:viewToday,vocab:viewVocab,forms:viewForms,read:viewRead,search:viewSearch,dict:viewDict,alpha:viewAlpha,method:viewMethod},LG.views)[tab]();}
 
 
 /* Shared word-info card (reader + dictionary). Strong's loads lazily. */
@@ -608,7 +615,7 @@ function viewRead(){
      <select id="bsel">${BOOKS.map(x=>`<option value="${x[0]}" ${x[0]===bk[0]?"selected":""}>${x[1]}</option>`).join("")}</select>
      <select id="csel">${Array.from({length:bk[2]},(_,i)=>`<option ${i+1===c?"selected":""}>${i+1}</option>`).join("")}</select>
      <button class="small ${inter?"on":""}" id="tInter">Interlinear</button>
-     <button class="small ${S.hl?"on":""}" id="tHl">Highlight unlearned</button>${colBtn()}</div>
+     <button class="small ${S.hl?"on":""}" id="tHl">Highlight unlearned</button>${colBtn()}<button class="small ${S.english?"on":""}" id="tEn">${enLabel()}</button></div>
    ${colBar()}
    <div class="card ${inter?"inter":""}" id="text"><p class="muted">Loading ${bk[1]} ${c}…</p></div>
    <div class="row" style="justify-content:space-between"><button class="small" id="prev">← Previous</button><button class="small" id="nextc">Next →</button></div>
@@ -616,19 +623,24 @@ function viewRead(){
   $("#bsel").onchange=e=>{S.pos={b:e.target.value,c:1};selW=null;save();viewRead();};
   $("#csel").onchange=e=>{S.pos.c=+e.target.value;selW=null;save();viewRead();};
   $("#tInter").onclick=()=>{inter=!inter;viewRead();};
-  $("#tHl").onclick=()=>{S.hl=!S.hl;save();viewRead();};bindCol(viewRead);
+  $("#tHl").onclick=()=>{S.hl=!S.hl;save();viewRead();};bindCol(viewRead);$("#tEn").onclick=()=>{enCycle();viewRead();};
   $("#mG").onclick=()=>{readMode="guided";selW=null;viewRead();};
   const step=d=>{let bi=BOOKS.findIndex(x=>x[0]===bk[0]),cc=c+d;if(cc<1){bi--;if(bi<0)return;cc=BOOKS[bi][2];}else if(cc>bk[2]){bi++;if(bi>=BOOKS.length)return;cc=1;}S.pos={b:BOOKS[bi][0],c:cc};selW=null;save();viewRead();window.scrollTo(0,0);};
   $("#prev").onclick=()=>step(-1);$("#nextc").onclick=()=>step(1);
   getBook(bk[0]).then(data=>{
     const ch=data[c];if(tab!=="read"||readMode!=="nt")return;
     let prev=0;const gap=n=>`<span class="w vgap" data-gap="${n}" title="Verse not in SBLGNT">[${n}]</span>`;
-    $("#text").innerHTML=`<div class="verse gk">${Object.entries(ch).map(([v,ws])=>{
+    const vparts=Object.entries(ch).map(([v,ws])=>{
       let pre="";for(let k=prev+1;k<+v;k++)pre+=gap(k);prev=+v;
       const vn=VNOTES[bk[0]+" "+c+":"+v]?`<sup class="vnote" data-vn="${bk[0]} ${c}:${v}">${v}ⓘ</sup>`:`<sup>${v}</sup>`;
-      return pre+vn+ws.map((w,i)=>{
+      return [v,pre+vn+ws.map((w,i)=>{
       const lem=LEX[w[1]][0],unk=S.hl&&!solid(lem);
-      return `<span class="w ${unk?"unk":""} ${gotCls(lem)}" data-w="${v}-${i}" data-l="${esc(lem)}">${esc(cleanW(w[0]))}<small>${esc(short(LEX[w[1]][2]))}</small></span>`;}).join(" ");}).join(" ")}${VNOTES[bk[0]+" "+c+":"+(prev+1)]?gap(prev+1):""}</div>`;
+      return `<span class="w ${unk?"unk":""} ${gotCls(lem)}" data-w="${v}-${i}" data-l="${esc(lem)}">${esc(cleanW(w[0]))}<small>${esc(short(LEX[w[1]][2]))}</small></span>`;}).join(" ")];});
+    const tail=VNOTES[bk[0]+" "+c+":"+(prev+1)]?gap(prev+1):"";
+    $("#text").innerHTML=S.english?vparts.map(([v,h])=>`<div class="vblock"><div class="verse gk">${h}</div><p class="en" data-v="${v}"></p></div>`).join("")+(tail?`<div class="verse gk">${tail}</div>`:"")
+      :`<div class="verse gk">${vparts.map(x=>x[1]).join(" ")}${tail}</div>`;
+    if(S.english)fillEnglish($("#text"),bk[0],c,false);
+    flashAfterRender();
     const closePanel=()=>{const o=document.getElementById("panel");if(o)o.remove();$("#text").querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));};
     const openPanel=(anchor,html)=>{closePanel();const pn=document.createElement("div");pn.id="panel";pn.className="card panel";pn.innerHTML=html;
       anchor.insertAdjacentElement("afterend",pn);pn.querySelector("#closeP").onclick=ev=>{ev.stopPropagation();closePanel();};return pn;};
@@ -807,6 +819,8 @@ async function boot(){
 </script>
 <script src="he.js"></script>
 <script src="sync.js"></script>
+<script src="search.js"></script>
+<script src="meaning.js"></script>
 <script src="he-app.js"></script>
 </body>
 </html>
