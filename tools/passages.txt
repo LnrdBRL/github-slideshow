@@ -1,0 +1,179 @@
+# Well-known passages for search: title | other names people search for | references (English verse numbering)
+# Ranges: Book.chapter.verse-verse, or Book.chapter.verse-chapter.verse across chapters.
+Creation | creation of the world, six days of creation, in the beginning | Gen.1.1-2.3
+The Garden of Eden | Adam and Eve, creation of man and woman | Gen.2.4-25
+The Fall | fall of man, the serpent, original sin, forbidden fruit | Gen.3.1-24
+Cain and Abel | first murder, am I my brother's keeper | Gen.4.1-16
+Noah and the Flood | Noah's ark, the flood, the rainbow covenant | Gen.6.9-9.17
+The Tower of Babel | Babel, confusion of languages | Gen.11.1-9
+The Call of Abram | God calls Abraham, go to the land I will show you | Gen.12.1-9
+God's Covenant with Abram | covenant with Abraham, count the stars | Gen.15.1-21
+Sodom and Gomorrah | destruction of Sodom, Lot's wife | Gen.19.1-29
+The Binding of Isaac | sacrifice of Isaac, Abraham offers Isaac, God will provide the lamb | Gen.22.1-19
+Esau Sells His Birthright | Jacob and Esau, birthright, bowl of stew | Gen.25.19-34
+Jacob's Ladder | Jacob's dream at Bethel, stairway to heaven | Gen.28.10-22
+Jacob Wrestles with God | Jacob wrestles the angel, Jacob renamed Israel, Peniel | Gen.32.22-32
+Joseph Sold by His Brothers | Joseph's dreams, coat of many colors | Gen.37.1-36
+Joseph Reveals His Identity | Joseph forgives his brothers | Gen.45.1-15
+The Birth of Moses | baby Moses in the basket, Moses in the Nile | Exod.2.1-10
+The Burning Bush | Moses and the burning bush, I AM WHO I AM, God calls Moses | Exod.3.1-22
+The Ten Plagues | plagues of Egypt, let my people go | Exod.7.14-12.32
+The Passover | first Passover, Passover lamb, blood on the doorposts | Exod.12.1-28
+Crossing the Red Sea | parting of the Red Sea, Exodus from Egypt | Exod.14.1-31
+Manna and Quail | bread from heaven in the wilderness, manna | Exod.16.1-36
+The Ten Commandments | ten commandments, decalogue, law at Sinai | Exod.20.1-17, Deut.5.6-21
+The Golden Calf | golden calf idolatry, Aaron makes an idol | Exod.32.1-35
+The Bronze Serpent | bronze snake on a pole | Num.21.4-9
+Balaam's Donkey | Balaam and the talking donkey | Num.22.21-35
+The Shema | hear O Israel, love the LORD your God with all your heart | Deut.6.4-9
+Rahab and the Spies | Rahab hides the spies, scarlet cord | Josh.2.1-24
+The Fall of Jericho | walls of Jericho, Joshua and Jericho | Josh.6.1-27
+Gideon | Gideon's fleece, Gideon's three hundred men | Judg.6.11-7.25
+Samson and Delilah | Samson's strength, Samson's hair | Judg.16.4-31
+Ruth and Naomi | where you go I will go, Ruth's loyalty | Ruth.1.1-22
+Hannah's Prayer | birth of Samuel, Hannah prays for a son | 1Sam.1.1-2.10
+The LORD Calls Samuel | speak LORD for your servant is listening, boy Samuel | 1Sam.3.1-21
+Samuel Anoints David | David anointed king, the LORD looks at the heart | 1Sam.16.1-13
+David and Goliath | David kills Goliath, the giant Goliath | 1Sam.17.1-58
+David and Bathsheba | David's sin with Bathsheba, Uriah | 2Sam.11.1-27
+Nathan Rebukes David | you are the man, Nathan's parable | 2Sam.12.1-15
+Solomon Asks for Wisdom | wisdom of Solomon, Solomon's dream | 1Kgs.3.1-15
+Elijah on Mount Carmel | Elijah and the prophets of Baal, fire from heaven | 1Kgs.18.16-46
+Elijah at Horeb | still small voice, gentle whisper, Elijah flees | 1Kgs.19.1-18
+Elijah Taken Up to Heaven | chariot of fire, Elisha receives Elijah's mantle | 2Kgs.2.1-18
+Naaman Healed | Naaman the leper, wash in the Jordan | 2Kgs.5.1-27
+For Such a Time as This | Esther goes to the king, queen Esther | Esth.4.1-5.8
+The Testing of Job | Job's suffering, Satan tests Job | Job.1.1-2.13
+The LORD Answers Job | God speaks from the whirlwind, where were you when I laid the foundations | Job.38.1-41.34
+The LORD Is My Shepherd | Psalm 23, the shepherd psalm, valley of the shadow of death | Ps.23.1-6
+Create in Me a Clean Heart | Psalm 51, David's repentance, prayer of confession | Ps.51.1-19
+Under the Shadow of the Almighty | Psalm 91, refuge and fortress, protection | Ps.91.1-16
+Search Me, O God | Psalm 139, God knows me, fearfully and wonderfully made | Ps.139.1-24
+The Wife of Noble Character | Proverbs 31 woman, virtuous wife | Prov.31.10-31
+A Time for Everything | a time to be born and a time to die, seasons | Eccl.3.1-8
+Isaiah's Vision and Call | holy holy holy, here am I send me, Isaiah in the temple | Isa.6.1-13
+The Sign of Immanuel | a virgin will conceive, Immanuel prophecy | Isa.7.10-16
+Unto Us a Child Is Born | wonderful counselor, prince of peace | Isa.9.1-7
+Comfort My People | those who wait on the LORD, wings like eagles | Isa.40.1-31
+The Suffering Servant | he was pierced for our transgressions, Isaiah 53, by his wounds we are healed | Isa.52.13-53.12
+Plans to Prosper You | I know the plans I have for you | Jer.29.10-14
+The New Covenant | I will write my law on their hearts | Jer.31.31-34
+The Valley of Dry Bones | dry bones live, Ezekiel 37 | Ezek.37.1-14
+The Fiery Furnace | Shadrach Meshach and Abednego, fourth man in the fire | Dan.3.1-30
+The Writing on the Wall | Belshazzar's feast, mene mene tekel | Dan.5.1-31
+Daniel in the Lions' Den | lions den, Daniel prays | Dan.6.1-28
+Jonah and the Great Fish | Jonah swallowed by a whale, Jonah runs from God | Jonah.1.1-2.10
+What Does the LORD Require | act justly, love mercy, walk humbly with your God | Mic.6.6-8
+The Genealogy of Jesus | family tree of Jesus, genealogy of Christ | Mt.1.1-17, Lk.3.23-38
+The Annunciation | angel Gabriel visits Mary, the virgin birth announced | Lk.1.26-38
+Mary's Song | the Magnificat, my soul magnifies the Lord | Lk.1.46-55
+The Birth of Jesus | nativity, Christmas story, born in Bethlehem, shepherds and angels, manger | Lk.2.1-20, Mt.1.18-25
+The Visit of the Magi | wise men, three kings, star of Bethlehem | Mt.2.1-12
+The Flight to Egypt | escape to Egypt, Herod kills the children | Mt.2.13-23
+Simeon and Anna | presentation of Jesus in the temple, Nunc Dimittis | Lk.2.22-40
+The Boy Jesus at the Temple | Jesus at twelve in his Father's house | Lk.2.41-52
+The Word Became Flesh | prologue of John, in the beginning was the Word, incarnation | Jn.1.1-18
+John the Baptist Prepares the Way | voice crying in the wilderness, repent | Mt.3.1-12, Mk.1.1-8, Lk.3.1-20, Jn.1.19-28
+The Baptism of Jesus | Jesus baptized, the dove, this is my beloved Son | Mt.3.13-17, Mk.1.9-11, Lk.3.21-22
+The Temptation of Jesus | Jesus tempted in the wilderness, forty days, man shall not live by bread alone | Mt.4.1-11, Mk.1.12-13, Lk.4.1-13
+The First Disciples | fishers of men, calling of the disciples, follow me | Mt.4.18-22, Mk.1.16-20, Lk.5.1-11, Jn.1.35-51
+The Wedding at Cana | water into wine, first miracle | Jn.2.1-11
+Jesus Cleanses the Temple | money changers, den of thieves | Jn.2.13-22, Mt.21.12-17, Mk.11.15-19, Lk.19.45-48
+Jesus and Nicodemus | born again, born of water and the Spirit, God so loved the world | Jn.3.1-21
+The Woman at the Well | Samaritan woman, living water | Jn.4.1-42
+The Sermon on the Mount | Jesus' sermon on the mountain | Mt.5.1-7.29
+The Beatitudes | blessed are the poor in spirit, blessed are the meek | Mt.5.1-12, Lk.6.20-23
+Salt and Light | salt of the earth, light of the world, city on a hill | Mt.5.13-16
+Love Your Enemies | turn the other cheek, pray for those who persecute you | Mt.5.38-48, Lk.6.27-36
+The Lord's Prayer | Our Father, how to pray | Mt.6.9-13, Lk.11.2-4
+Do Not Worry | consider the lilies, seek first the kingdom, do not be anxious about tomorrow | Mt.6.25-34, Lk.12.22-34
+Ask, Seek, Knock | the golden rule, ask and it will be given | Mt.7.7-12
+The Wise and Foolish Builders | house on the rock, house on the sand | Mt.7.24-27, Lk.6.46-49
+Jesus Heals a Paralytic | paralyzed man lowered through the roof | Mk.2.1-12, Lk.5.17-26, Mt.9.1-8
+Jesus Calms the Storm | peace be still, wind and waves obey him | Mt.8.23-27, Mk.4.35-41, Lk.8.22-25
+The Demoniac of the Gerasenes | Legion, demons into the pigs | Mk.5.1-20, Lk.8.26-39, Mt.8.28-34
+Jairus's Daughter and the Bleeding Woman | woman touches his cloak, talitha koum | Mk.5.21-43, Lk.8.40-56, Mt.9.18-26
+The Parable of the Sower | sower and the seed, seed on good soil | Mt.13.1-23, Mk.4.1-20, Lk.8.4-15
+The Mustard Seed | parable of the mustard seed, faith like a mustard seed | Mt.13.31-32, Mk.4.30-32, Mt.17.20
+The Hidden Treasure and the Pearl | pearl of great price, treasure in a field | Mt.13.44-46
+Feeding of the Five Thousand | five loaves and two fish, Jesus feeds the crowd | Mt.14.13-21, Mk.6.30-44, Lk.9.10-17, Jn.6.1-15
+Jesus Walks on Water | walking on the sea, Peter walks on water | Mt.14.22-33, Mk.6.45-52, Jn.6.16-21
+The Bread of Life | I am the bread of life | Jn.6.25-59
+Peter's Confession of Christ | you are the Christ the Son of the living God, on this rock | Mt.16.13-20, Mk.8.27-30, Lk.9.18-20
+The Transfiguration | mount of transfiguration, Jesus transfigured, Christ transfigured, Moses and Elijah appear with Jesus | Mt.17.1-13, Mk.9.2-13, Lk.9.28-36, 2Pe.1.16-18
+The Unforgiving Servant | forgive seventy times seven | Mt.18.21-35
+The Lost Sheep | parable of the lost sheep, the ninety-nine | Lk.15.1-7, Mt.18.10-14
+The Lost Coin | parable of the lost coin | Lk.15.8-10
+The Prodigal Son | parable of the lost son, the father runs to his son | Lk.15.11-32
+The Good Samaritan | love your neighbor, who is my neighbor | Lk.10.25-37
+Mary and Martha | Martha busy, Mary sat at his feet | Lk.10.38-42
+The Rich Man and Lazarus | rich man in Hades, Abraham's side | Lk.16.19-31
+Zacchaeus | Zacchaeus in the tree, tax collector | Lk.19.1-10
+The Parable of the Talents | faithful servants, well done good and faithful servant | Mt.25.14-30
+The Ten Virgins | wise and foolish virgins, lamps and oil | Mt.25.1-13
+The Sheep and the Goats | final judgment, the least of these | Mt.25.31-46
+The Workers in the Vineyard | laborers in the vineyard, the last will be first | Mt.20.1-16
+The Rich Young Ruler | camel through the eye of a needle | Mt.19.16-30, Mk.10.17-31, Lk.18.18-30
+Let the Little Children Come | Jesus blesses the children | Mt.19.13-15, Mk.10.13-16, Lk.18.15-17
+The Pharisee and the Tax Collector | God be merciful to me a sinner | Lk.18.9-14
+The Persistent Widow | the unjust judge, always pray and not lose heart | Lk.18.1-8
+The Good Shepherd | I am the good shepherd, sheep hear my voice | Jn.10.1-21
+The Raising of Lazarus | Lazarus raised from the dead, Jesus wept, I am the resurrection and the life | Jn.11.1-44
+The Woman Caught in Adultery | let him who is without sin cast the first stone | Jn.8.1-11
+The Light of the World | I am the light of the world | Jn.8.12
+Jesus Anointed at Bethany | Mary anoints Jesus with perfume | Jn.12.1-8, Mk.14.3-9, Mt.26.6-13
+The Triumphal Entry | Palm Sunday, hosanna, Jesus enters Jerusalem on a donkey | Mt.21.1-11, Mk.11.1-11, Lk.19.28-44, Jn.12.12-19
+The Widow's Offering | widow's mite, two small coins | Mk.12.41-44, Lk.21.1-4
+The Greatest Commandment | love God and love your neighbor | Mt.22.34-40, Mk.12.28-34
+Signs of the End of the Age | Olivet discourse, end times, second coming | Mt.24.1-51, Mk.13.1-37, Lk.21.5-38
+The Last Supper | Lord's Supper, communion, this is my body, Eucharist | Mt.26.17-30, Mk.14.12-26, Lk.22.7-23, 1Co.11.23-26
+Jesus Washes the Disciples' Feet | foot washing, servant leadership | Jn.13.1-17
+The Way, the Truth, and the Life | I am the way, in my Father's house are many rooms | Jn.14.1-14
+The Vine and the Branches | I am the vine, abide in me | Jn.15.1-17
+Jesus Prays for His Disciples | high priestly prayer, that they may be one | Jn.17.1-26
+Gethsemane | Jesus prays in the garden, not my will but yours | Mt.26.36-46, Mk.14.32-42, Lk.22.39-46
+The Arrest of Jesus | Judas betrays Jesus with a kiss | Mt.26.47-56, Jn.18.1-11
+Peter Denies Jesus | the rooster crows, Peter's denial | Mt.26.69-75, Mk.14.66-72, Lk.22.54-62, Jn.18.15-27
+Jesus Before Pilate | trial of Jesus, what is truth, Barabbas | Jn.18.28-19.16, Mt.27.11-26
+The Crucifixion | Jesus crucified, the cross, Golgotha, it is finished | Mt.27.32-56, Mk.15.21-41, Lk.23.26-49, Jn.19.16-37
+The Burial of Jesus | Joseph of Arimathea, Jesus laid in the tomb | Mt.27.57-61, Jn.19.38-42
+The Resurrection | empty tomb, he is risen, Easter, Jesus rises from the dead | Mt.28.1-10, Mk.16.1-8, Lk.24.1-12, Jn.20.1-18
+The Road to Emmaus | Emmaus disciples, hearts burning within us | Lk.24.13-35
+Jesus and Thomas | doubting Thomas, my Lord and my God | Jn.20.24-29
+Jesus Restores Peter | do you love me, feed my sheep | Jn.21.15-19
+The Great Commission | make disciples of all nations, go into all the world | Mt.28.16-20
+The Ascension | Jesus taken up into heaven | Ac.1.6-11, Lk.24.50-53
+Pentecost | the Holy Spirit comes, tongues of fire | Ac.2.1-41
+The Stoning of Stephen | first martyr, Stephen | Ac.7.54-60
+The Conversion of Saul | road to Damascus, Paul's conversion | Ac.9.1-19
+Peter and Cornelius | Peter's vision of the sheet, gospel to the Gentiles | Ac.10.1-48
+Paul and Silas in Prison | the Philippian jailer, earthquake in prison | Ac.16.16-40
+Paul in Athens | the Areopagus, to an unknown god | Ac.17.16-34
+The Shipwreck | Paul shipwrecked | Ac.27.13-44
+Justified by Faith | righteousness through faith, all have sinned | Ro.3.21-26, Ro.5.1-11
+No Condemnation | life in the Spirit, Romans 8 | Ro.8.1-17
+More Than Conquerors | all things work together for good, nothing can separate us from the love of God | Ro.8.28-39
+A Living Sacrifice | renewing of your mind, do not conform to this world | Ro.12.1-2
+The Love Chapter | love is patient love is kind, 1 Corinthians 13 | 1Co.13.1-13
+The Resurrection of the Dead | death where is your sting, 1 Corinthians 15 | 1Co.15.1-58
+A New Creation | new creation in Christ, ministry of reconciliation | 2Co.5.17-21
+My Grace Is Sufficient | thorn in the flesh, power made perfect in weakness | 2Co.12.7-10
+The Fruit of the Spirit | love joy peace patience, works of the flesh | Ga.5.16-26
+Saved by Grace Through Faith | by grace you have been saved, not by works | Eph.2.1-10
+Wives and Husbands | husbands love your wives, marriage | Eph.5.21-33
+The Armor of God | full armor of God, sword of the Spirit | Eph.6.10-20
+The Humility of Christ | Christ emptied himself, every knee will bow, Philippians 2 hymn | Php.2.1-11
+Rejoice in the Lord | do not be anxious about anything, peace of God | Php.4.4-9
+I Can Do All Things | contentment, I can do all things through Christ | Php.4.10-13
+The Supremacy of Christ | image of the invisible God, firstborn of all creation | Col.1.15-20
+The Coming of the Lord | the rapture, dead in Christ will rise | 1Th.4.13-18
+All Scripture Is God-Breathed | inspiration of Scripture | 2Ti.3.14-17
+The Hall of Faith | faith is the substance of things hoped for, heroes of faith | Heb.11.1-40
+Run the Race | great cloud of witnesses, fix our eyes on Jesus | Heb.12.1-3
+Faith and Works | faith without works is dead | Jas.2.14-26
+Taming the Tongue | the tongue is a fire | Jas.3.1-12
+God Is Love | love one another, perfect love casts out fear | 1Jn.4.7-21
+Letters to the Seven Churches | seven churches of Asia, Laodicea lukewarm | Re.2.1-3.22
+The Throne in Heaven | holy holy holy Lord God Almighty, throne room | Re.4.1-11
+The New Heaven and the New Earth | new Jerusalem, no more tears | Re.21.1-8
+Alpha and Omega | I am the Alpha and the Omega, the first and the last, come Lord Jesus | Re.22.12-21
