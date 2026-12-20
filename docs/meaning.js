@@ -27,6 +27,7 @@ async function meaningSearch(q,limit=25,onMsg){
   await meaningPreload(onMsg);
   const M=MEAN,D=M.meta.dim,N=M.meta.n;
   const t=await M.pipe(M.meta.query_prefix+q,{pooling:"cls",normalize:true}),qv=t.data;
+  M.lastQ=qv;
   const sc=new Float32Array(N),V=M.vec;
   for(let d=0,o=0;d<N;d++,o+=D){let s=0;for(let k=0;k<D;k++)s+=qv[k]*V[o+k];sc[d]=s;}
   // keep the best few without sorting everything

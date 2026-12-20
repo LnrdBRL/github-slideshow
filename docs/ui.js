@@ -232,3 +232,5 @@ async function viewDrill(){
   const o=$("#pdOpen");if(o)o.onclick=()=>{S.pos={b:d.code,c:+d.c};save();flashVerse=+d.v;if(he)heMode="nt";else readMode="nt";go("read");};
 }
 document.addEventListener("keydown",e=>{if(tab==="drill"&&e.key==="Enter"&&PD&&PD.ans!==null){e.preventDefault();PD=null;viewDrill();}});
+/* show the menu as soon as this file loads, before any data arrives */
+renderRail();

@@ -88,26 +88,59 @@ function lev1(a,b){ // edit distance <= 1
   while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++e>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}
   return e+(a.length-i)+(b.length-j)<=1;
 }
+const SYN={christ:["jesus","messiah"],jesus:["christ"],messiah:["christ"],lord:["god"],god:["lord"]};
+function expandTerm(t,I){ // [[vocab term, weight, counts as a full hit]]
+  const out=[];if(I.post.has(t))out.push([t,1,1]);
+  else if(t.length>=5){
+    const stemPre=t.slice(0,Math.max(5,t.length-3));      // transfiguration -> transfigured
+    for(const v of I.vocab)if(v.length>=5&&(v.startsWith(stemPre)||stemPre.startsWith(v))&&out.length<6)out.push([v,.85,1]);
+    if(!out.length){const f=I.vocab.find(v=>lev1(t,v));if(f)out.push([f,.85,1]);}}
+  for(const sy of SYN[t]||[])if(I.post.has(sy))out.push([sy,.5,0]);   // Christ also finds verses that say Jesus
+  return out;
+}
 async function wordingSearch(q,limit=25){
   const I=await enIndex();
-  let qt=toks(q);if(!qt.length)return [];
-  // unknown words: try a typo fix (one letter off) against the vocabulary
-  qt=qt.map(t=>I.post.has(t)||t.length<5?t:(I.vocab.find(v=>lev1(t,v))||t));
+  const qt=toks(q);if(!qt.length)return [];
   const content=qt.filter(t=>!STOP.has(t)),use=content.length?content:qt,uniq=[...new Set(use)];
-  const score=new Float32Array(I.N),hits=new Uint8Array(I.N),k1=1.2,b=.75;
-  for(const t of uniq){const p=I.post.get(t);if(!p)continue;const df=p.length/2,idf=Math.log(1+(I.N-df+.5)/(df+.5));
-    for(let i=0;i<p.length;i+=2){const d=p[i],tf=p[i+1];score[d]+=idf*tf*(k1+1)/(tf+k1*(1-b+b*I.lens[d]/I.avg));hits[d]++;}}
-  let cand=[];for(let d=0;d<I.N;d++)if(score[d]>0)cand.push(d);
-  // need most of the important words; reward the phrase in order (either translation)
-  const need=Math.max(1,Math.ceil(uniq.length*0.6));cand=cand.filter(d=>hits[d]>=Math.min(need,uniq.length));
+  const groups=uniq.map(t=>expandTerm(t,I)).filter(g=>g.length);if(!groups.length)return [];
+  const score=new Float32Array(I.N),hits=new Float32Array(I.N),k1=1.2,b=.75;
+  for(const g of groups){const best=new Map(),full=new Set();
+    for(const [t,w,isFull] of g){const p=I.post.get(t);const df=p.length/2,idf=Math.log(1+(I.N-df+.5)/(df+.5));
+      for(let i=0;i<p.length;i+=2){const d=p[i],tf=p[i+1],sc=w*idf*tf*(k1+1)/(tf+k1*(1-b+b*I.lens[d]/I.avg));
+        if(sc>(best.get(d)||0))best.set(d,sc);if(isFull)full.add(d);}}
+    for(const [d,sc] of best){score[d]+=sc;hits[d]+=full.has(d)?1:.5;}}
+  let cand=[],maxHits=0;for(let d=0;d<I.N;d++)if(score[d]>0){cand.push(d);if(hits[d]>maxHits)maxHits=hits[d];}
+  // keep verses with most of the words; if no verse has them all, keep the best partial matches
+  const need=Math.min(Math.max(1,Math.ceil(groups.length*.6)),maxHits);cand=cand.filter(d=>hits[d]>=need);
   const big=[];for(let i=0;i+1<qt.length;i++)big.push(qt[i]+" "+qt[i+1]);
   for(const d of cand){const [tb,tk]=I.seqs[d];let best=0;
-    for(const seq of [tb,tk]){const s=new Set();for(let i=0;i+1<seq.length;i++)s.add(seq[i]+" "+seq[i+1]);let n=0;for(const g of big)if(s.has(g))n++;best=Math.max(best,n);}
-    // words in the same order as typed count most; the whole phrase in order counts most of all
-    score[d]*=1+best*1.2+(big.length&&best===big.length?2.5:0);score[d]*=1+hits[d]/uniq.length;}
+    for(const seq of [tb,tk]){const st=new Set();for(let i=0;i+1<seq.length;i++)st.add(seq[i]+" "+seq[i+1]);let n=0;for(const g of big)if(st.has(g))n++;best=Math.max(best,n);}
+    score[d]*=1+best*1.2+(big.length&&best===big.length?2.5:0);score[d]*=1+hits[d]/groups.length;}
   cand.sort((a,c)=>score[c]-score[a]);
-  return cand.slice(0,limit).map(d=>({en:EN.all[d],score:score[d],terms:uniq}));
+  const terms=[...new Set(groups.flat().filter(x=>x[2]).map(x=>x[0]))];
+  return cand.slice(0,limit).map(d=>({en:EN.all[d],score:score[d],terms}));
 }
+
+/* ---------- well-known passages ("the Transfiguration", "the Prodigal Son"): names people use that aren't in the text ---------- */
+let PASS=null;
+async function passages(){
+  if(PASS)return PASS;
+  const P=await getJSON("data/en/passages.json");
+  PASS=P.map(p=>{const bin=atob(p.v),v=new Int8Array(bin.length);for(let i=0;i<bin.length;i++)v[i]=bin.charCodeAt(i)<<24>>24;
+    return Object.assign(p,{vec:v,stems:new Set(toks(p.t+" "+p.a))});});
+  return PASS;
+}
+function passageWordHits(q,P){
+  const qs=[...new Set(toks(q).filter(t=>!STOP.has(t)))];if(!qs.length)return [];
+  return P.filter(p=>qs.every(t=>p.stems.has(t)||[...p.stems].some(x=>x.length>=5&&t.length>=5&&(x.startsWith(t.slice(0,5))&&t.startsWith(x.slice(0,5))))))
+    .map(p=>({p,score:.8+(toks(p.t).filter(t=>qs.includes(t)).length?.05:0)}));
+}
+function passageMeaningHits(qv,P){
+  const sc=P.map(p=>{let s=0;for(let k=0;k<qv.length;k++)s+=qv[k]*p.vec[k];return {p,score:s/300};}).sort((a,b)=>b.score-a.score);
+  return sc.filter(x=>x.score>=.75&&x.score>=sc[0].score-.06);
+}
+function mergePassages(...lists){const m=new Map();for(const l of lists)for(const x of l){const o=m.get(x.p.t);if(!o||x.score>o.score)m.set(x.p.t,x);}
+  return [...m.values()].sort((a,b)=>b.score-a.score).slice(0,3);}
 
 /* ---------- references: "john 10:10", "jn 10 10", "john 1010", "1 cor 13:4-7", "psalm 23", "joão 3:16" ---------- */
 const BOOK_ALIASES={
@@ -241,13 +274,17 @@ async function runSearch(){
   if(ref&&ref.kind==="none"){let n=0;while(EN.byRef.has(`${ref.code}.${n+1}.1`))n++;refMiss=`There is no ${q.trim()}: ${N[ref.code].name} has ${n} chapter${n===1?"":"s"}. Showing word results instead.`;}
   const orig=await originalSearch(q);
   let wording=[],meaning=null;
+  let pass=[];
   if(!orig){wording=await wordingSearch(q);
+    try{pass=mergePassages(passageWordHits(q,await passages()));}catch(e){}
     meaning=typeof meaningSearch==="function"?{pending:true}:null;}
   if(q!==searchQuery)return;
-  searchRes={q,orig,wording,meaning,refMiss,ref:ambiguous?ref:null,also:ambiguous};paintResults();
+  searchRes={q,orig,wording,meaning,refMiss,ref:ambiguous?ref:null,also:ambiguous,pass};paintResults();
   if(meaning&&meaning.pending){
     try{const m=await meaningSearch(q,25,msg=>{const el=document.getElementById("meaningBox");if(el&&searchRes&&searchRes.q===q)el.innerHTML=`<p class="muted small">${esc(msg)}</p>`;});
-      if(searchRes&&searchRes.q===q){searchRes.meaning={list:m};paintResults();}}
+      if(searchRes&&searchRes.q===q){searchRes.meaning={list:m};
+        try{if(MEAN.lastQ)searchRes.pass=mergePassages(searchRes.pass||[],passageMeaningHits(MEAN.lastQ,await passages()));}catch(e){}
+        paintResults();}}
     catch(e){if(searchRes&&searchRes.q===q){searchRes.meaning={error:e.message||String(e)};paintResults();}}
   }
 }
@@ -280,6 +317,7 @@ async function paintResults(){
   }else{
     const w=R.wording,m=R.meaning;
     if(R.refMiss)html+=`<p class="small" style="color:var(--warn)">${esc(R.refMiss)}</p>`;
+    if(R.pass&&R.pass.length)html+=`<h3>Passages</h3>`+R.pass.map(({p})=>`<div class="psg"><b>${esc(p.t)}</b><div class="row" style="gap:6px;margin-top:6px">${p.r.map(r=>`<button class="small" data-pref="${esc(r[0])}">${esc(r[2])}</button>`).join("")}</div></div>`).join("");
     html+=`<h3>By wording</h3>`+(w.length?w.slice(0,15).map(x=>resultRow(`${x.en[0]}.${x.en[1]}.${x.en[2]}`,N,{bsb:x.en[3],kjv:x.en[4]},x.terms)).join(""):`<p class="muted small">No verse shares enough of these words. The meaning search below may still find it.</p>`);
     html+=`<h3>By meaning</h3><div id="meaningBox">`;
     if(!m)html+=`<p class="muted small">Meaning search isn't available in this version.</p>`;
@@ -292,6 +330,7 @@ async function paintResults(){
   }
   box.innerHTML=html;
   box.querySelectorAll(".sres").forEach(el=>el.onclick=()=>openRef(el.dataset.ref,el.dataset.lang));
+  box.querySelectorAll("[data-pref]").forEach(el=>el.onclick=()=>openRef(el.dataset.pref,N[el.dataset.pref.split(".")[0]].lang));
 }
 
 /* open a verse in the reader (switching language if needed); refs from English results are KJV-numbered */

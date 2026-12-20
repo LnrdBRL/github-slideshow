@@ -8,6 +8,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<!-- start fetching the word list right away, in parallel with the scripts -->
+<link rel="preload" href="data/lemmas.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/books.json" as="fetch" crossorigin="anonymous">
 <meta name="theme-color" content="#0b0a08">
 <meta name="description" content="Learn to read the Greek New Testament: frequency-first vocabulary, form drills, the whole SBLGNT with parsing, and Strong's.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,6 +131,7 @@ details.plan summary{cursor:pointer;list-style:none}details.plan summary::-webki
 p.en{font-family:var(--serif);font-size:1rem;line-height:1.5;color:var(--muted);margin:0 0 12px;direction:ltr;text-align:left}
 .sres{padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .sres:hover b,.sres:focus b{color:var(--accent)}
+.psg{padding:10px 2px;border-bottom:1px solid var(--line)}
 mark{background:var(--accent-soft);color:var(--ink);padding:0 2px;border-radius:3px}
 .flash-v{animation:flv 2.5s ease-out}@keyframes flv{0%{background:var(--accent-soft)}100%{background:transparent}}
 @media (prefers-reduced-motion:reduce){.flash-v{animation:none;background:var(--accent-soft)}}
@@ -170,7 +174,7 @@ sup.vnote{color:var(--accent);cursor:pointer}
   </div>
 </header>
 <nav id="rail" aria-label="Sections"></nav>
-<main class="wrap"><div id="crumb"></div><div id="app"></div></main>
+<main class="wrap"><div id="crumb"></div><div id="app"><p class="muted" style="margin-top:24px">Loading…</p></div></main>
 
 <script>
 /* =========================================================
