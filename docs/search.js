@@ -235,7 +235,8 @@ async function runSearch(){
   const q=searchQuery;if(!EN.idx)$("#sres").innerHTML=`<p class="muted">Getting the search ready (only the first time)…</p>`;
   const N=await bookNames();
   const ref=await refSearch(q);
-  if(ref&&ref.kind!=="none"){if(q!==searchQuery)return;searchRes={q,ref};paintResults();return;}
+  const ambiguous=ref&&ref.guess&&ref.verses.length>1;   // e.g. "john 111" = 1:11 or 11:1: show those and the word results
+  if(ref&&ref.kind!=="none"&&!ambiguous){if(q!==searchQuery)return;searchRes={q,ref};paintResults();return;}
   let refMiss=null;
   if(ref&&ref.kind==="none"){let n=0;while(EN.byRef.has(`${ref.code}.${n+1}.1`))n++;refMiss=`There is no ${q.trim()}: ${N[ref.code].name} has ${n} chapter${n===1?"":"s"}. Showing word results instead.`;}
   const orig=await originalSearch(q);
@@ -243,7 +244,7 @@ async function runSearch(){
   if(!orig){wording=await wordingSearch(q);
     meaning=typeof meaningSearch==="function"?{pending:true}:null;}
   if(q!==searchQuery)return;
-  searchRes={q,orig,wording,meaning,refMiss};paintResults();
+  searchRes={q,orig,wording,meaning,refMiss,ref:ambiguous?ref:null,also:ambiguous};paintResults();
   if(meaning&&meaning.pending){
     try{const m=await meaningSearch(q,25,msg=>{const el=document.getElementById("meaningBox");if(el&&searchRes&&searchRes.q===q)el.innerHTML=`<p class="muted small">${esc(msg)}</p>`;});
       if(searchRes&&searchRes.q===q){searchRes.meaning={list:m};paintResults();}}
@@ -258,10 +259,13 @@ async function paintResults(){
     const head=r.kind==="chapter"?`${N[r.code].name} ${r.chapter}`:r.guess&&r.verses.length>1?"Did you mean one of these?":"";
     html=(head?`<div class="row" style="justify-content:space-between;margin:6px 0"><b>${esc(head)}</b>${r.kind==="chapter"?`<button class="small primary" id="openCh">Open in the reader →</button>`:""}</div>`:"")+
       r.verses.map((x,i)=>resultRow(x,N,ens[i],null)).join("");
-    box.innerHTML=html;
-    const oc=document.getElementById("openCh");if(oc)oc.onclick=()=>openRef(r.verses[0],lang);
-    box.querySelectorAll(".sres").forEach(el=>el.onclick=()=>openRef(el.dataset.ref,el.dataset.lang));
-    return;
+    if(!R.also){
+      box.innerHTML=html;
+      const oc=document.getElementById("openCh");if(oc)oc.onclick=()=>openRef(r.verses[0],lang);
+      box.querySelectorAll(".sres").forEach(el=>el.onclick=()=>openRef(el.dataset.ref,el.dataset.lang));
+      return;
+    }
+    html+=`<div style="height:8px"></div>`;
   }
   if(R.orig){
     const o=R.orig;
