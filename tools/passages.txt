@@ -88,35 +88,35 @@ Love Your Enemies | turn the other cheek, pray for those who persecute you | Mt.
 The Lord's Prayer | Our Father, how to pray | Mt.6.9-13, Lk.11.2-4
 Do Not Worry | consider the lilies, seek first the kingdom, do not be anxious about tomorrow | Mt.6.25-34, Lk.12.22-34
 Ask, Seek, Knock | the golden rule, ask and it will be given | Mt.7.7-12
-The Wise and Foolish Builders | house on the rock, house on the sand | Mt.7.24-27, Lk.6.46-49
+The Wise and Foolish Builders | parable of the wise and foolish builders, house on the rock, house on the sand | Mt.7.24-27, Lk.6.46-49
 Jesus Heals a Paralytic | paralyzed man lowered through the roof | Mk.2.1-12, Lk.5.17-26, Mt.9.1-8
 Jesus Calms the Storm | peace be still, wind and waves obey him | Mt.8.23-27, Mk.4.35-41, Lk.8.22-25
 The Demoniac of the Gerasenes | Legion, demons into the pigs | Mk.5.1-20, Lk.8.26-39, Mt.8.28-34
 Jairus's Daughter and the Bleeding Woman | woman touches his cloak, talitha koum | Mk.5.21-43, Lk.8.40-56, Mt.9.18-26
-The Parable of the Sower | sower and the seed, seed on good soil | Mt.13.1-23, Mk.4.1-20, Lk.8.4-15
-The Mustard Seed | parable of the mustard seed, faith like a mustard seed | Mt.13.31-32, Mk.4.30-32, Mt.17.20
-The Hidden Treasure and the Pearl | pearl of great price, treasure in a field | Mt.13.44-46
+The Parable of the Sower | sower and the seed, seed on good soil, the four soils, the farmer sowing seed | Mt.13.1-23, Mk.4.1-20, Lk.8.4-15
+The Mustard Seed | parable of the mustard seed, faith like a mustard seed, smallest of all seeds | Mt.13.31-32, Mk.4.30-32, Mt.17.20
+The Hidden Treasure and the Pearl | parable of the hidden treasure, parable of the pearl, pearl of great price, treasure in a field, merchant sells everything | Mt.13.44-46
 Feeding of the Five Thousand | five loaves and two fish, Jesus feeds the crowd | Mt.14.13-21, Mk.6.30-44, Lk.9.10-17, Jn.6.1-15
 Jesus Walks on Water | walking on the sea, Peter walks on water | Mt.14.22-33, Mk.6.45-52, Jn.6.16-21
 The Bread of Life | I am the bread of life | Jn.6.25-59
 Peter's Confession of Christ | you are the Christ the Son of the living God, on this rock | Mt.16.13-20, Mk.8.27-30, Lk.9.18-20
 The Transfiguration | mount of transfiguration, Jesus transfigured, Christ transfigured, Moses and Elijah appear with Jesus | Mt.17.1-13, Mk.9.2-13, Lk.9.28-36, 2Pe.1.16-18
-The Unforgiving Servant | forgive seventy times seven | Mt.18.21-35
-The Lost Sheep | parable of the lost sheep, the ninety-nine | Lk.15.1-7, Mt.18.10-14
-The Lost Coin | parable of the lost coin | Lk.15.8-10
-The Prodigal Son | parable of the lost son, the father runs to his son | Lk.15.11-32
-The Good Samaritan | love your neighbor, who is my neighbor | Lk.10.25-37
+The Unforgiving Servant | parable of the unmerciful servant, forgive seventy times seven, servant who owed the king | Mt.18.21-35
+The Lost Sheep | parable of the lost sheep, the ninety-nine, shepherd leaves the ninety-nine to find one sheep | Lk.15.1-7, Mt.18.10-14
+The Lost Coin | parable of the lost coin, the sweeping woman, woman sweeps the house, woman searches for her lost silver coin, lost drachma | Lk.15.8-10
+The Prodigal Son | parable of the lost son, the father runs to his son, the forgiving father, the older brother | Lk.15.11-32
+The Good Samaritan | parable of the good Samaritan, love your neighbor, who is my neighbor, man beaten by robbers on the road to Jericho | Lk.10.25-37
 Mary and Martha | Martha busy, Mary sat at his feet | Lk.10.38-42
-The Rich Man and Lazarus | rich man in Hades, Abraham's side | Lk.16.19-31
+The Rich Man and Lazarus | parable of the rich man and Lazarus, rich man in Hades, beggar at the gate, Abraham's side | Lk.16.19-31
 Zacchaeus | Zacchaeus in the tree, tax collector | Lk.19.1-10
-The Parable of the Talents | faithful servants, well done good and faithful servant | Mt.25.14-30
-The Ten Virgins | wise and foolish virgins, lamps and oil | Mt.25.1-13
+The Parable of the Talents | parable of the bags of gold, faithful servants, well done good and faithful servant, buried talent | Mt.25.14-30
+The Ten Virgins | parable of the ten virgins, wise and foolish virgins, bridesmaids, lamps and oil, the bridegroom comes | Mt.25.1-13
 The Sheep and the Goats | final judgment, the least of these | Mt.25.31-46
-The Workers in the Vineyard | laborers in the vineyard, the last will be first | Mt.20.1-16
+The Workers in the Vineyard | parable of the workers in the vineyard, laborers paid the same wage, the last will be first | Mt.20.1-16
 The Rich Young Ruler | camel through the eye of a needle | Mt.19.16-30, Mk.10.17-31, Lk.18.18-30
 Let the Little Children Come | Jesus blesses the children | Mt.19.13-15, Mk.10.13-16, Lk.18.15-17
-The Pharisee and the Tax Collector | God be merciful to me a sinner | Lk.18.9-14
-The Persistent Widow | the unjust judge, always pray and not lose heart | Lk.18.1-8
+The Pharisee and the Tax Collector | parable of the Pharisee and the publican, God be merciful to me a sinner, two men went up to the temple to pray | Lk.18.9-14
+The Persistent Widow | parable of the persistent widow, the unjust judge, always pray and not lose heart | Lk.18.1-8
 The Good Shepherd | I am the good shepherd, sheep hear my voice | Jn.10.1-21
 The Raising of Lazarus | Lazarus raised from the dead, Jesus wept, I am the resurrection and the life | Jn.11.1-44
 The Woman Caught in Adultery | let him who is without sin cast the first stone | Jn.8.1-11
@@ -177,3 +177,20 @@ Letters to the Seven Churches | seven churches of Asia, Laodicea lukewarm | Re.2
 The Throne in Heaven | holy holy holy Lord God Almighty, throne room | Re.4.1-11
 The New Heaven and the New Earth | new Jerusalem, no more tears | Re.21.1-8
 Alpha and Omega | I am the Alpha and the Omega, the first and the last, come Lord Jesus | Re.22.12-21
+The Parable of the Rich Fool | the rich fool, bigger barns, eat drink and be merry | Lk.12.13-21
+The Parable of the Great Banquet | the great supper, invite the poor, compel them to come in | Lk.14.15-24
+The Parable of the Wedding Banquet | wedding feast, many are called but few are chosen | Mt.22.1-14
+The Parable of the Two Sons | one son said he would go and did not | Mt.21.28-32
+The Parable of the Tenants | the wicked tenants, the vineyard owner's son, the stone the builders rejected | Mt.21.33-46, Mk.12.1-12, Lk.20.9-19
+The Parable of the Wheat and the Weeds | wheat and tares, enemy sowed weeds | Mt.13.24-30, Mt.13.36-43
+The Parable of the Yeast | leaven in the flour | Mt.13.33, Lk.13.20-21
+The Parable of the Net | the dragnet, good and bad fish | Mt.13.47-50
+The Parable of the Growing Seed | seed grows by itself | Mk.4.26-29
+The Parable of the Barren Fig Tree | fig tree without fruit, cut it down | Lk.13.6-9
+The Shrewd Manager | the unjust steward, dishonest manager | Lk.16.1-13
+The Friend at Midnight | persistent friend asking for bread at midnight | Lk.11.5-13
+The Two Debtors | the woman who loved much, sinful woman anoints Jesus | Lk.7.36-50
+The Lamp on a Stand | do not hide your light under a basket | Mk.4.21-25, Lk.8.16-18
+New Wine in Old Wineskins | new cloth on an old garment | Mt.9.14-17, Mk.2.18-22, Lk.5.33-39
+The Faithful and Wise Servant | the master returns unexpectedly, be ready | Mt.24.45-51, Lk.12.35-48
+The Parable of the Minas | parable of the ten minas, the pounds, the nobleman and his servants | Lk.19.11-27
