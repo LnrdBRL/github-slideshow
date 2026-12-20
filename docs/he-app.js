@@ -147,6 +147,9 @@ function heWordPanel(ref,w,note){
 }
 function heVerseHTML(ch,vs,cfg){
   let prev=0;
+  if(cfg.en)return vs.map(v=>{const ws=ch[v]||[];
+    return `<div class="vblock"><div class="verse hb" dir="rtl"><sup>${v}</sup>${ws.map((w,i)=>{const m=mainLemma(w),unk=S.hl&&m&&!solid(m[0]);
+      return `<span class="w ${unk?"unk":""} ${gotCls(m&&m[0])}" data-w="${v}-${i}" data-l="${esc(m?m[0]:"")}">${esc(heShow(w[0]))}<small>${esc(m?short(m[2]):"")}</small></span>`;}).join(" ")}</div><p class="en" data-v="${v}"></p></div>`;}).join("");
   return `<div class="verse hb" dir="rtl">${vs.map(v=>{
     const ws=ch[v]||[];let gap="";for(let k=prev+1;k<+v&&!cfg.guided;k++)gap+=`<sup>${k}</sup><span class="muted small">(—)</span> `;prev=+v;
     return gap+`<sup>${v}</sup>`+ws.map((w,i)=>{const m=mainLemma(w),unk=S.hl&&m&&!solid(m[0]);
@@ -171,10 +174,11 @@ function viewReadHe(){
   const modeBar=`<div class="row" style="margin-bottom:12px"><button class="small ${heMode==="nt"?"on":""}" id="mNT">Whole Old Testament</button><button class="small ${heMode==="guided"?"on":""}" id="mG">Guided passages</button></div>`;
   const toggles=`<button class="small ${inter?"on":""}" id="tInter">Interlinear</button>
      <button class="small ${S.hl?"on":""}" id="tHl">Highlight unlearned</button>
-     <button class="small ${S.accents?"on":""}" id="tAcc">Accent marks</button>${colBtn()}`;
+     <button class="small ${S.accents?"on":""}" id="tAcc">Accent marks</button>${colBtn()}`+(heMode==="nt"?`<button class="small ${S.english?"on":""}" id="tEn">${enLabel()}</button>`:"");
   const bindToggles=()=>{
     $("#tInter").onclick=()=>{inter=!inter;viewReadHe();};$("#tHl").onclick=()=>{S.hl=!S.hl;save();viewReadHe();};
     $("#tAcc").onclick=()=>{S.accents=!S.accents;save();viewReadHe();};bindCol(viewReadHe);
+    const te=$("#tEn");if(te)te.onclick=()=>{enCycle();viewReadHe();};
     $("#mNT").onclick=()=>{heMode="nt";viewReadHe();};$("#mG").onclick=()=>{heMode="guided";viewReadHe();};};
   if(heMode==="guided"){
     const G=GUIDED_HE.find(x=>x.id===heGuide);
@@ -206,8 +210,10 @@ function viewReadHe(){
   const step=d=>{let bi=BOOKS.findIndex(x=>x[0]===bk[0]),n=cc+d;if(n<1){bi--;if(bi<0)return;n=BOOKS[bi][2];}else if(n>bk[2]){bi++;if(bi>=BOOKS.length)return;n=1;}S.pos={b:BOOKS[bi][0],c:n};save();viewReadHe();window.scrollTo(0,0);};
   $("#prev").onclick=()=>step(-1);$("#nextc").onclick=()=>step(1);
   getBook(bk[0]).then(data=>{if(tab!=="read"||heMode!=="nt")return;const ch=data[cc];
-    $("#text").innerHTML=heVerseHTML(ch,Object.keys(ch),{});
+    $("#text").innerHTML=heVerseHTML(ch,Object.keys(ch),{en:!!S.english});
+    if(S.english)fillEnglish($("#text"),bk[0],cc,true);
     bindHePanel($("#text"),ch,v=>`${bk[1]} ${cc}:${v}`);
+    flashAfterRender();
   }).catch(()=>{$("#text").innerHTML=`<p class="muted">Couldn't load the text. Check your connection.</p>`;});
 }
 
