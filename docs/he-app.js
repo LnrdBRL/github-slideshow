@@ -171,24 +171,15 @@ function bindHePanel(container,ch,refOf,noteOf){
   };
 }
 function viewReadHe(){
-  const modeBar=`<div class="row" style="margin-bottom:12px"><button class="small ${heMode==="nt"?"on":""}" id="mNT">Whole Old Testament</button><button class="small ${heMode==="guided"?"on":""}" id="mG">Guided passages</button></div>`;
-  const toggles=`<button class="small ${inter?"on":""}" id="tInter">Interlinear</button>
-     <button class="small ${S.hl?"on":""}" id="tHl">Highlight unlearned</button>
-     <button class="small ${S.accents?"on":""}" id="tAcc">Accent marks</button>${colBtn()}`+(heMode==="nt"?`<button class="small ${S.english?"on":""}" id="tEn">${enLabel()}</button>`:"");
-  const bindToggles=()=>{
-    $("#tInter").onclick=()=>{inter=!inter;viewReadHe();};$("#tHl").onclick=()=>{S.hl=!S.hl;save();viewReadHe();};
-    $("#tAcc").onclick=()=>{S.accents=!S.accents;save();viewReadHe();};bindCol(viewReadHe);
-    const te=$("#tEn");if(te)te.onclick=()=>{enCycle();viewReadHe();};
-    $("#mNT").onclick=()=>{heMode="nt";viewReadHe();};$("#mG").onclick=()=>{heMode="guided";viewReadHe();};};
+  const modeBar="",toggles=optBtn(),bindToggles=()=>bindOpt(viewReadHe);
   if(heMode==="guided"){
     const G=GUIDED_HE.find(x=>x.id===heGuide);
     $("#app").innerHTML=`<h2>Read</h2>${modeBar}
-     <div class="row" style="margin-bottom:12px"><select id="gsel">${GUIDED_HE.map(x=>`<option value="${x.id}" ${x.id===heGuide?"selected":""}>${x.title}</option>`).join("")}</select>${toggles}
-       <button class="small ${showTr?"on":""}" id="tTr">Translation</button></div>
+     <div class="row" style="margin-bottom:12px"><select id="gsel">${GUIDED_HE.map(x=>`<option value="${x.id}" ${x.id===heGuide?"selected":""}>${x.title}</option>`).join("")}</select>${toggles}</div>
      ${colBar()}
      <div class="card ${inter?"inter":""}" id="text"><p class="muted">Loading…</p></div>
      <p class="muted small">These passages have hand-written notes on key words. Tap a word to see them.</p>`;
-    bindToggles();$("#tTr").onclick=()=>{showTr=!showTr;viewReadHe();};
+    bindToggles();
     $("#gsel").onchange=e=>{heGuide=e.target.value;viewReadHe();};
     getBook(G.b).then(data=>{if(tab!=="read"||heMode!=="guided")return;const ch=data[G.c];
       $("#text").innerHTML=G.vs.map(v=>heVerseHTML(ch,[v],{guided:1})+(showTr?`<p class="muted small" style="margin-top:-4px">${esc(G.tr[v])}</p>`:"")).join("");
@@ -202,9 +193,9 @@ function viewReadHe(){
      <select id="csel">${Array.from({length:bk[2]},(_,i)=>`<option ${i+1===cc?"selected":""}>${i+1}</option>`).join("")}</select>${toggles}</div>
    ${colBar()}
    <div class="card ${inter?"inter":""}" id="text"><p class="muted">Loading ${bk[1]} ${cc}…</p></div>
-   <div class="row" style="justify-content:space-between"><button class="small" id="prev">← Previous</button><button class="small" id="nextc">Next →</button></div>
+   <div class="row" style="justify-content:space-between"><button class="small" id="prev">← Previous</button>${markReadHTML(bk[0],cc)}<button class="small" id="nextc">Next →</button></div>
    <p class="muted small">Text: Westminster Leningrad Codex. Parsing: Open Scriptures Hebrew Bible. Hebrew reads right to left. Verse numbers follow the Hebrew Bible, which sometimes differs from English Bibles (psalm titles are verse 1; Malachi has 3 chapters). Tap any word for its parts, parsing and Strong's entry.</p>`;
-  bindToggles();
+  bindToggles();bindMarkRead(bk[0],cc,viewReadHe);
   $("#bsel").onchange=e=>{S.pos={b:e.target.value,c:1};save();viewReadHe();};
   $("#csel").onchange=e=>{S.pos.c=+e.target.value;save();viewReadHe();};
   const step=d=>{let bi=BOOKS.findIndex(x=>x[0]===bk[0]),n=cc+d;if(n<1){bi--;if(bi<0)return;n=BOOKS[bi][2];}else if(n>bk[2]){bi++;if(bi>=BOOKS.length)return;n=1;}S.pos={b:BOOKS[bi][0],c:n};save();viewReadHe();window.scrollTo(0,0);};
@@ -315,7 +306,7 @@ async function setLang(l){
   LANG=l;const P=PACK[l];LG=P.lg;KEY=LG.key;S=load();if(LG.id==="he"&&S.accents===undefined)S.accents=false;
   PARADIGMS=P.data.PARADIGMS;PASSAGES=P.data.PASSAGES;ALPHABET=P.data.ALPHABET;DIPH=P.data.DIPH;pron=P.pron;
   queue=[];cur=null;revealed=false;vocabMode="study";listN=300;formSel=PARADIGMS[0].id;drillQ=null;streakRun=0;
-  alphaQ=null;heAlphaQ=null;collecting=false;collected=0;dictQuery="";dictSel=null;selW=null;readMode="nt";heMode="nt";
+  alphaQ=null;heAlphaQ=null;collecting=false;collected=0;PD=null;dictQuery="";dictSel=null;selW=null;readMode="nt";heMode="nt";
   document.documentElement.classList.toggle("he",l==="he");
   document.getElementById("brandName").textContent=P.brand;
   document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
